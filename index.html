@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#1b4fa0">
+<meta name="theme-color" content="#0f2d52">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -252,7 +252,7 @@
     @page { margin: 12mm; }
     body > *:not(#relPrint) { display: none !important; }
     html, body { background: #fff !important; color: #000 !important; padding: 0 !important; max-width: none; font-size: 12px; }
-    #relPrint { display: block; --bg: #fff; --surface: #fff; --surface-2: #f3f5f9; --surface-3: #e7ebf2; --border: #cfd5df; --text: #000; --text-2: #333; --muted: #666; --accent: #1b4fa0; --accent-2: #2a78d6; --accent-soft: #e4edfb; --good: #0f8a3c; --good-soft: #e3f5ea; --warn: #b26a00; --warn-soft: #fff1d6; --bad: #c62828; --bad-soft: #fde7e7; --shadow: none; }
+    #relPrint { display: block; --bg: #fff; --surface: #fff; --surface-2: #f3f5f9; --surface-3: #e7ebf2; --border: #cfd5df; --text: #000; --text-2: #333; --muted: #666; --accent: #0f2d52; --accent-2: #1d4f8c; --accent-soft: #e8eef6; --good: #0d7a4f; --good-soft: #e3f5ea; --warn: #b26a00; --warn-soft: #fff1d6; --bad: #c62828; --bad-soft: #fde7e7; --shadow: none; }
     .rel table, .rel-kpis, .rel-lista { page-break-inside: avoid; }
     .rel h4 { page-break-after: avoid; margin-top: 14px; }
     .rel-kpis .tile { box-shadow: none; border: 1px solid #cfd5df; }
@@ -299,12 +299,123 @@
     .rel-kpis { grid-template-columns: 1fr 1fr; }
     .rel-cab { flex-direction: column; align-items: flex-start; }
   }
+  /* ================= visual empresarial (2026-12-19) ================= */
+  :root {
+    --bg: #f3f5f8; --surface: #ffffff; --surface-2: #f6f7f9; --surface-3: #eaedf2; --border: #dde2e9;
+    --text: #0b1726; --text-2: #3d4b5e; --muted: #75839a;
+    --accent: #0f2d52; --accent-2: #1d4f8c; --accent-soft: #e8eef6; --accent-ink: #ffffff;
+    --good: #0d7a4f; --good-soft: #e5f3ec; --warn: #9a5b00; --warn-soft: #fbf1df; --bad: #b42318; --bad-soft: #fbe9e7; --info-soft: #e8eef6;
+    --receita: #1d4f8c; --despesa: #b4532a; --invest: #0f766e;
+    --ouro: #a8864f;
+    --shadow: 0 1px 2px rgba(11,23,38,.05);
+    --shadow-lg: 0 16px 40px rgba(11,23,38,.18);
+    --r: 10px; --r-sm: 6px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a111d; --surface: #101a2a; --surface-2: #142034; --surface-3: #1a2840; --border: #22324c;
+      --text: #e9eef6; --text-2: #b2bfd2; --muted: #7b8aa3;
+      --accent: #5d8fd4; --accent-2: #7ea8e2; --accent-soft: #172a48; --accent-ink: #ffffff;
+      --good: #3fb37f; --good-soft: #12301f; --warn: #e0a548; --warn-soft: #33260f; --bad: #ef6a5b; --bad-soft: #3a1915; --info-soft: #172a48;
+      --receita: #5d8fd4; --despesa: #d27a4f; --invest: #2fa89a; --ouro: #c9a66b;
+      --shadow: none; --shadow-lg: 0 16px 40px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"] {
+      --bg: #0a111d; --surface: #101a2a; --surface-2: #142034; --surface-3: #1a2840; --border: #22324c;
+      --text: #e9eef6; --text-2: #b2bfd2; --muted: #7b8aa3;
+      --accent: #5d8fd4; --accent-2: #7ea8e2; --accent-soft: #172a48; --accent-ink: #ffffff;
+      --good: #3fb37f; --good-soft: #12301f; --warn: #e0a548; --warn-soft: #33260f; --bad: #ef6a5b; --bad-soft: #3a1915; --info-soft: #172a48;
+      --receita: #5d8fd4; --despesa: #d27a4f; --invest: #2fa89a; --ouro: #c9a66b;
+      --shadow: none; --shadow-lg: 0 16px 40px rgba(0,0,0,.55);
+  }
+  html, body { font-feature-settings: "tnum" 1, "cv11" 1; letter-spacing: -.003em; }
+  /* cabeçalho: marca com monograma, abas sublinhadas */
+  header { border-bottom: 1px solid var(--border); box-shadow: 0 1px 0 rgba(11,23,38,.02); }
+  .marca { gap: 11px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+  .marca span { display: flex; flex-direction: column; line-height: 1.15; }
+  .marca span small { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
+  .marca .logo { width: 34px; height: 34px; border-radius: 7px; background: #0f2d52; color: #fff; box-shadow: inset 0 -2px 0 var(--ouro); }
+  .pager { border-radius: 8px; background: var(--surface); }
+  .pager button { border-radius: 6px; }
+  .pager strong { font-weight: 600; font-size: 14px; letter-spacing: .01em; }
+  nav { gap: 2px; padding: 0 12px; }
+  nav button { border-radius: 0; padding: 10px 12px 9px; border-bottom: 2px solid transparent; font-size: 13.5px; color: var(--text-2); }
+  nav button:hover { color: var(--text); }
+  nav button.ativo { background: transparent; color: var(--accent); border-bottom-color: var(--accent); font-weight: 650; }
+  main { padding-top: 22px; }
+  /* títulos e cartões */
+  h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); }
+  h2 small { text-transform: none; letter-spacing: 0; }
+  h2 .acoes { text-transform: none; letter-spacing: 0; }
+  .card { border-radius: var(--r); padding: 18px 20px; }
+  .tile { border-radius: var(--r); }
+  .tile .rotulo { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; color: var(--muted); }
+  .tile .valor { font-weight: 700; letter-spacing: -.015em; }
+  /* herói: bloco sólido, sem bolha nem degradê forte */
+  .hero { border-radius: var(--r); background: linear-gradient(180deg, #14365f 0%, #0f2d52 100%); box-shadow: 0 1px 2px rgba(11,23,38,.08); border: 1px solid #0b2343; }
+  .hero::after { content: ""; display: block; position: absolute; left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 3px; border-radius: 0; background: var(--ouro); }
+  .hero.hero-invest { background: linear-gradient(180deg, #0f5e58 0%, #0b4b46 100%); border-color: #093d39; border-top-color: var(--ouro); }
+  .hero.hero-neutro { background: linear-gradient(180deg, #2a3647 0%, #1f2937 100%); border-color: #18212d; border-top-color: var(--ouro); }
+  .hero .rot { font-size: 11px; letter-spacing: .1em; font-weight: 600; opacity: .75; }
+  .hero .big { font-weight: 700; letter-spacing: -.02em; }
+  .hero .mini div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 6px; }
+  .hero .mini span { font-size: 10.5px; letter-spacing: .07em; opacity: .7; }
+  .hero .mini b.neg { color: #f6b1a6; }
+  .hero .btn { border-radius: 6px; }
+  /* listas e avatares */
+  .avatar { width: 36px; height: 36px; border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: .02em;
+    background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+  @supports (background: color-mix(in srgb, red 10%, white)) {
+    .avatar { background: color-mix(in srgb, var(--c, #75839a) 11%, var(--surface)); color: color-mix(in srgb, var(--c, #75839a) 78%, var(--text)); border-color: color-mix(in srgb, var(--c, #75839a) 26%, var(--surface)); }
+  }
+  .item .tit { font-weight: 600; }
+  .item .val { font-weight: 650; }
+  .item.clicavel:hover { border-radius: 6px; }
+  /* etiquetas, botões e campos */
+  .pill { border-radius: 4px; font-weight: 600; letter-spacing: .01em; padding: 2px 7px; }
+  button.btn, .btn { border-radius: 6px; font-weight: 550; padding: 7px 13px; }
+  .btn.primario { background: var(--accent); border-color: var(--accent); }
+  .btn.primario:hover { background: var(--accent-2); border-color: var(--accent-2); }
+  .btn.mini { border-radius: 5px; }
+  input, select, textarea { border-radius: 6px; background: var(--surface); }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--accent-soft); }
+  label { font-weight: 600; color: var(--text-2); }
+  .seg { border-radius: 7px; } .seg button { border-radius: 5px; }
+  .chip { border-radius: 6px; }
+  .chip.ativo { background: var(--accent); border-color: var(--accent); }
+  .barra { border-radius: 3px; height: 7px; } .barra i { border-radius: 3px; }
+  .alerta { border-radius: 8px; border: 1px solid transparent; border-left: 3px solid var(--warn); background: var(--warn-soft); }
+  .alerta .ico { border-radius: 5px; width: 20px; height: 20px; font-size: 11px; }
+  .alerta.ruim { border-left-color: var(--bad); } .alerta.bom { border-left-color: var(--good); } .alerta.info { border-left-color: var(--accent-2); }
+  .banner { border-radius: 8px; border-left: 3px solid var(--accent); }
+  th { font-size: 10.5px; letter-spacing: .07em; }
+  .grupo-tit td { font-size: 10.5px; letter-spacing: .07em; }
+  dialog { border-radius: 12px; border: 1px solid var(--border); }
+  dialog h3 { font-size: 16px; font-weight: 700; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  dialog::backdrop { background: rgba(8,16,30,.55); backdrop-filter: none; }
+  .fab { border-radius: 12px; background: var(--accent); box-shadow: 0 8px 20px rgba(11,23,38,.28); }
+  .toast { border-radius: 8px; }
+  .faixa-atualizacao button { border-radius: 6px; }
+  .rel-marca .logo { border-radius: 6px; background: #0f2d52; box-shadow: inset 0 -2px 0 var(--ouro); }
+  .solte { background: rgba(15,45,82,.14); border-color: var(--accent); }
+  .solte > div { border-radius: 10px; }
+  .selo { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .selo svg { width: 13px; height: 13px; }
+  @media (max-width: 700px) {
+    .marca span { display: none; }
+    nav { padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); gap: 0; }
+    nav button { border-bottom: 0; border-top: 2px solid transparent; border-radius: 0; padding: 6px 2px; font-size: 10px; }
+    nav button.ativo { border-top-color: var(--accent); color: var(--accent); }
+    .card { padding: 15px; }
+    dialog { border-radius: 14px 14px 0 0; border-bottom: 0; }
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="topo">
-    <div class="marca"><div class="logo">$</div><span>Finanças Angelo</span></div>
+    <div class="marca"><div class="logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V14M10 20V10M15 20V6M20 20V3"/></svg></div><span>Finanças Angelo<small>gestão financeira pessoal</small></span></div>
     <div class="pager">
       <button id="mesAnt" title="Mês anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <strong id="mesLabel" class="clicavel" title="Voltar para hoje"></strong>
@@ -323,7 +434,7 @@
 <div id="relPrint"></div>
 <div class="solte" id="solte"><div>Solte aqui<small>extrato CSV/OFX ou texto do comprovante</small></div></div>
 
-<script>window.FIN_MODO = "local"; window.FIN_VERSAO = "2026-11-21T15:23:35.634Z"; window.FIN_SEED = {"versao":2,"pessoas":["Angelo"],"categorias":[{"id":"moradia","nome":"Moradia (aluguel, luz, água, gás)","grupo":"Casa","cor":"#2a78d6"},{"id":"casa","nome":"Casa (móveis, eletro, manutenção)","grupo":"Casa","cor":"#1b5fb4"},{"id":"telefone","nome":"Telefone, internet e assinaturas","grupo":"Casa","cor":"#e34948"},{"id":"alimentacao","nome":"Supermercado","grupo":"Alimentação","cor":"#eb6834"},{"id":"refeicoes","nome":"Refeições fora e delivery","grupo":"Alimentação","cor":"#c94e1f"},{"id":"filhos","nome":"Filhos (condução, roupas, cuidados)","grupo":"Filhos","cor":"#1baf7a"},{"id":"educacao","nome":"Escola e mensalidades","grupo":"Filhos","cor":"#e87ba4"},{"id":"carro","nome":"Prestação do carro","grupo":"Transporte","cor":"#eda100"},{"id":"carro_uso","nome":"Combustível, seguro e manutenção","grupo":"Transporte","cor":"#b57b00"},{"id":"saude","nome":"Saúde e farmácia","grupo":"Saúde","cor":"#008300"},{"id":"pessoal","nome":"Vestuário e cuidados pessoais","grupo":"Pessoal","cor":"#4a3aa7"},{"id":"lazer","nome":"Lazer e viagens","grupo":"Pessoal","cor":"#5c6b73"},{"id":"juros","nome":"Juros, tarifas e encargos","grupo":"Dívidas","cor":"#9b1c1c"},{"id":"investimento","nome":"Investimento","grupo":"Patrimônio","cor":"#0e7490"},{"id":"outros","nome":"Outros / a classificar","grupo":"Outros","cor":"#8a8a8a"}],"contas":[],"lancamentos":[],"pagamentos":[],"saldos":{},"investimentos":[],"orcamentos":{}};</script>
+<script>window.FIN_MODO = "local"; window.FIN_VERSAO = "2026-12-19T20:11:32.933Z"; window.FIN_SEED = {"versao":2,"pessoas":["Angelo"],"categorias":[{"id":"moradia","nome":"Moradia (aluguel, luz, água, gás)","grupo":"Casa","cor":"#2a78d6"},{"id":"casa","nome":"Casa (móveis, eletro, manutenção)","grupo":"Casa","cor":"#1b5fb4"},{"id":"telefone","nome":"Telefone, internet e assinaturas","grupo":"Casa","cor":"#e34948"},{"id":"alimentacao","nome":"Supermercado","grupo":"Alimentação","cor":"#eb6834"},{"id":"refeicoes","nome":"Refeições fora e delivery","grupo":"Alimentação","cor":"#c94e1f"},{"id":"filhos","nome":"Filhos (condução, roupas, cuidados)","grupo":"Filhos","cor":"#1baf7a"},{"id":"educacao","nome":"Escola e mensalidades","grupo":"Filhos","cor":"#e87ba4"},{"id":"carro","nome":"Prestação do carro","grupo":"Transporte","cor":"#eda100"},{"id":"carro_uso","nome":"Combustível, seguro e manutenção","grupo":"Transporte","cor":"#b57b00"},{"id":"saude","nome":"Saúde e farmácia","grupo":"Saúde","cor":"#008300"},{"id":"pessoal","nome":"Vestuário e cuidados pessoais","grupo":"Pessoal","cor":"#4a3aa7"},{"id":"lazer","nome":"Lazer e viagens","grupo":"Pessoal","cor":"#5c6b73"},{"id":"juros","nome":"Juros, tarifas e encargos","grupo":"Dívidas","cor":"#9b1c1c"},{"id":"investimento","nome":"Investimento","grupo":"Patrimônio","cor":"#0e7490"},{"id":"outros","nome":"Outros / a classificar","grupo":"Outros","cor":"#8a8a8a"}],"contas":[],"lancamentos":[],"pagamentos":[],"saldos":{},"investimentos":[],"orcamentos":{}};</script>
 <script>
 (function () {
 // Agente de alertas — Finanças Angelo
@@ -591,7 +702,7 @@ function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&am
 function conta(id) { return D.contas.find((c) => c.id === id); }
 function categoria(id) { return D.categorias.find((c) => c.id === id); }
 function natureza(l) { return !l.parcelas ? "fixa" : l.parcelas > 1 ? "parcelada" : "variavel"; }
-function iniciais(nome) { return nome.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join(""); }
+function iniciais(nome) { const ps = String(nome || "").replace(/\(.*?\)/g, " ").split(/[^A-Za-zÀ-ÿ0-9]+/).filter((p) => p && !/^(a|o|as|os|de|da|do|das|dos|e|em|com|para)$/i.test(p)); return (ps.length ? ps : [String(nome || "?")]).slice(0, 2).map((p) => p[0].toUpperCase()).join(""); }
 function corConta(c) { const cores = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#4a3aa7", "#e34948", "#0e7490", "#b57b00", "#5c6b73", "#9b1c1c"]; let h = 0; for (const ch of c.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return cores[h % cores.length]; }
 function mesFatura(c, dataISO) {
   if (!dataISO) return null;
@@ -804,7 +915,7 @@ function render() {
   ligarEventos();
 }
 const alertaHtml = (cls, ico, txt) => `<div class="alerta ${cls}"><span class="ico">${ico}</span><div>${txt}</div></div>`;
-function avatarConta(c) { return `<div class="avatar" style="background:${corConta(c)}">${esc(iniciais(c.nome))}</div>`; }
+function avatarConta(c) { return `<div class="avatar" style="--c:${corConta(c)}">${esc(iniciais(c.nome))}</div>`; }
 
 const REGRA_CONF_CREDITO = 5; // a partir deste dia do mês o Resumo lembra de conferir Registrato e Serasa (mesmo valor do agente.js)
 function renderResumo(t) {
@@ -841,10 +952,10 @@ function renderResumo(t) {
       <li>Depois lance as despesas pelo botão <strong>+</strong>: à vista, parceladas ou mensais. O app monta as faturas e a projeção sozinho.</li>
     </ol></div>
   <div class="card"><h2>O que você vai ver</h2><div class="lista">
-    <div class="item"><div class="avatar" style="background:var(--accent)">R</div><div class="txt"><div class="tit">Resumo do mês</div><div class="meta">sobra de caixa, DRE, faturas por cartão, categorias × orçamento</div></div></div>
-    <div class="item"><div class="avatar" style="background:var(--despesa)">P</div><div class="txt"><div class="tit">Projeção de 12 meses</div><div class="meta">parcelas comprometidas, fatura prevista por cartão</div></div></div>
-    <div class="item"><div class="avatar" style="background:var(--warn)">T</div><div class="txt"><div class="tit">Compras para terceiros</div><div class="meta">quem te deve, marcar recebido por parcela</div></div></div>
-    <div class="item"><div class="avatar" style="background:var(--invest)">A</div><div class="txt"><div class="tit">Agente de alertas</div><div class="meta">vencimentos, limite, mês negativo, reserva de emergência</div></div></div>
+    <div class="item"><div class="avatar" style="--c:var(--accent)">R</div><div class="txt"><div class="tit">Resumo do mês</div><div class="meta">sobra de caixa, DRE, faturas por cartão, categorias × orçamento</div></div></div>
+    <div class="item"><div class="avatar" style="--c:var(--despesa)">P</div><div class="txt"><div class="tit">Projeção de 12 meses</div><div class="meta">parcelas comprometidas, fatura prevista por cartão</div></div></div>
+    <div class="item"><div class="avatar" style="--c:var(--warn)">T</div><div class="txt"><div class="tit">Compras para terceiros</div><div class="meta">quem te deve, marcar recebido por parcela</div></div></div>
+    <div class="item"><div class="avatar" style="--c:var(--invest)">A</div><div class="txt"><div class="tit">Agente de alertas</div><div class="meta">vencimentos, limite, mês negativo, reserva de emergência</div></div></div>
   </div></div>`;
   return `
   ${Store.semStorage ? alertaHtml("ruim", "!", `<strong>Este navegador não está guardando os dados.</strong> O que você lançar some ao fechar. Veja em Ajustes como abrir o app do jeito certo, e use "Baixar cópia" antes de sair.`) : ""}
@@ -926,14 +1037,14 @@ function renderResumo(t) {
       ${terceirosLista().length || t.terceiros ? `<div class="card">
         <h2>Compras para terceiros <small>no seu cartão</small></h2>
         ${Object.keys(pend).length || t.terceiros ? `<div class="lista">${[...new Set([...Object.keys(pend), ...t.desp.filter((x) => x.l.terceiro).map((x) => x.l.terceiro)])].sort().map((nome) => { const itensMes = t.desp.filter((x) => x.l.terceiro === nome); const mesTot = soma(itensMes, (x) => x.l.valor), mesRec = soma(itensMes.filter((x) => recebidoNoMes(x.l, mesAtual)), (x) => x.l.valor); return `
-          <div class="item"><div class="avatar" style="background:var(--warn)">${esc(iniciais(nome))}</div>
+          <div class="item"><div class="avatar" style="--c:var(--warn)">${esc(iniciais(nome))}</div>
             <div class="txt clicavel" data-acao="verTerceiro" data-nome="${esc(nome)}"><div class="tit">${esc(nome)}</div><div class="meta">este mês ${R$(mesTot)} · recebido ${R$(mesRec)}</div></div>
             <div class="dir"><div class="val ${pend[nome] ? "neg" : "pos"}">${pend[nome] ? "deve " + R$(pend[nome]) : "em dia"}</div>${mesTot - mesRec > 0.004 ? `<button class="btn mini" data-acao="receberTudo" data-nome="${esc(nome)}">recebi o mês</button>` : ""}</div></div>`; }).join("")}</div>` : `<div class="vazio">Ninguém devendo.</div>`}
         <p class="pequeno" style="margin-top:8px">Marque "para terceiro" no lançamento. O valor entra na fatura, mas sai do seu gasto próprio e fica como a receber até você marcar como recebido.</p>
       </div>` : ""}
       <div class="card">
         <h2>Por pessoa <span class="acoes"><button class="btn mini" data-acao="verPessoa" data-nome="">detalhar</button></span></h2>
-        ${porPessoa.length ? `<div class="lista">${porPessoa.map((x) => `<div class="item clicavel" data-acao="verPessoa" data-nome="${esc(x.p)}"><div class="avatar" style="background:var(--accent)">${esc(iniciais(x.p))}</div><div class="txt"><div class="tit">${esc(x.p)}</div><div class="meta">${pct(x.total, t.td)} das despesas · toque para ver item a item</div></div><div class="dir"><div class="val">${R$(x.total)}</div></div></div>`).join("")}</div>` : `<div class="vazio">Nada atribuído a pessoas.</div>`}
+        ${porPessoa.length ? `<div class="lista">${porPessoa.map((x) => `<div class="item clicavel" data-acao="verPessoa" data-nome="${esc(x.p)}"><div class="avatar" style="--c:var(--accent)">${esc(iniciais(x.p))}</div><div class="txt"><div class="tit">${esc(x.p)}</div><div class="meta">${pct(x.total, t.td)} das despesas · toque para ver item a item</div></div><div class="dir"><div class="val">${R$(x.total)}</div></div></div>`).join("")}</div>` : `<div class="vazio">Nada atribuído a pessoas.</div>`}
       </div>
       <div class="card">
         <h2>Receitas previstas <span class="acoes"><button class="btn mini" data-acao="novo" data-tipo="receita">${I.mais} receita</button></span></h2>
@@ -966,7 +1077,7 @@ function linhaPag(x, comConta) {
   const cat = categoria(x.l.categoriaId), s = statusPag(x);
   const meta = [comConta && x.c ? x.c.nome : null, cat ? cat.nome : null, comConta ? null : x.pessoa, x.l.terceiro ? `para ${x.l.terceiro}` : null, x.dia ? `vence dia ${x.dia}` : "sem dia"].filter(Boolean).map(esc).join(" · ");
   return `<div class="item clicavel" data-acao="editar" data-id="${x.l.id}">
-    <div class="avatar" style="background:${cat?.cor || "#8a8a8a"}">${esc(iniciais(cat?.nome || "?"))}</div>
+    <div class="avatar" style="--c:${cat?.cor || "#8a8a8a"}">${esc(iniciais(cat?.nome || "?"))}</div>
     <div class="txt"><div class="tit">${esc(x.l.descricao)}${x.l.parcelas > 1 ? ` <span class="pequeno">${x.n}/${x.l.parcelas}</span>` : ""}</div><div class="meta">${meta}</div></div>
     <div class="dir"><div class="val">${R$(x.l.valor)}</div><span class="pill ${s.cls}">${s.txt}</span>${x.c?.porCompra ? `<button class="btn mini ${x.pago ? "" : "primario"}" data-acao="pagarItem" data-id="${x.l.id}" style="margin-top:4px">${x.pago ? "desfazer" : "pagar"}</button>` : ""}</div>
   </div>`;
@@ -1002,7 +1113,7 @@ function renderAPagar() {
       const pessoasG = [...new Set(g.itens.map((x) => x.pessoa))];
       const pg = g.c && !g.c.porCompra ? pagamento(mesAtual, g.c.id) : null;
       return `${detalhe(`q${q}:${g.k}`)}
-        <summary class="item">${g.c ? avatarConta(g.c) : `<div class="avatar" style="background:#8a8a8a">?</div>`}
+        <summary class="item">${g.c ? avatarConta(g.c) : `<div class="avatar" style="--c:#8a8a8a">?</div>`}
           <div class="txt"><div class="tit"><span class="seta">›</span>${esc(g.c?.nome || "Sem conta")}${g.c?.final ? ` <span class="pequeno">•${esc(g.c.final)}</span>` : ""}</div><div class="meta">${g.itens.length} item(ns)${dias.length ? " · vence dia " + dias.join(", ") : ""} · ${pessoasG.map(esc).join(", ")}${faltaG > 0.004 && faltaG < tot - 0.004 ? " · falta " + R$(faltaG) : ""}${inteira > tot + 0.004 ? " · fatura inteira " + R$(inteira) : ""}</div></div>
           <div class="dir"><div class="val">${R$(tot)}</div><span class="pill ${s.cls}">${s.txt}</span>${g.c && !g.c.porCompra && tot > 0.004 ? (pg ? `<button class="btn mini" data-acao="desfazerPago" data-id="${g.c.id}" style="margin-top:4px">desfazer</button>` : `<button class="btn mini primario" data-acao="pagar" data-id="${g.c.id}" data-total="${inteira}" style="margin-top:4px">pagar fatura</button>`) : ""}</div>
         </summary>
@@ -1017,7 +1128,7 @@ function renderAPagar() {
     const porConta = []; for (const x of it) { let g = porConta.find((g) => g.k === x.l.contaId); if (!g) { g = { k: x.l.contaId, c: x.c, total: 0 }; porConta.push(g); } g.total += x.l.valor; }
     porConta.sort((a, b) => b.total - a.total);
     return `${detalhe("p:" + p)}
-      <summary class="item"><div class="avatar" style="background:var(--accent)">${esc(iniciais(p))}</div>
+      <summary class="item"><div class="avatar" style="--c:var(--accent)">${esc(iniciais(p))}</div>
         <div class="txt"><div class="tit"><span class="seta">›</span>${esc(p)}</div><div class="meta">${it.length} item(ns) · ${pct(tot, total)} do total · 1ª quinz. ${R$(q1)} · 2ª quinz. ${R$(q2)}${q0 > 0.004 ? " · sem dia " + R$(q0) : ""}</div></div>
         <div class="dir"><div class="val">${R$(tot)}</div><span class="pill ${fal > 0.004 ? "" : "pago"}">${fal > 0.004 ? "falta " + R$(fal) : "tudo pago"}</span></div>
       </summary>
@@ -1086,7 +1197,7 @@ function renderLancamentos() {
       <div style="display:flex;align-items:center;gap:8px;margin:14px 0 4px;color:var(--text-2);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">${g.c ? `<span class="dot" style="background:${corConta(g.c)}"></span>${esc(g.c.nome)}` : "Sem conta"}<span style="margin-left:auto">${R$(soma(g.itens.filter((x) => x.l.tipo === "despesa"), (x) => x.l.valor))}</span></div>
       <div class="lista">${g.itens.map(({ l, n }) => { const cat = categoria(l.categoriaId); return `
         <div class="item clicavel" data-acao="editar" data-id="${l.id}">
-          <div class="avatar" style="background:${l.tipo === "receita" ? "var(--receita)" : l.tipo === "investimento" ? "var(--invest)" : (cat?.cor || "#8a8a8a")}">${l.tipo === "receita" ? "+" : l.tipo === "investimento" ? "★" : esc(iniciais(cat?.nome || "?"))}</div>
+          <div class="avatar" style="--c:${l.tipo === "receita" ? "var(--receita)" : l.tipo === "investimento" ? "var(--invest)" : (cat?.cor || "#8a8a8a")}">${l.tipo === "receita" ? "+" : l.tipo === "investimento" ? "★" : esc(iniciais(cat?.nome || "?"))}</div>
           <div class="txt"><div class="tit">${esc(l.descricao)} ${l.revisar ? '<span class="pill rev">revisar</span>' : ""}</div>
             <div class="meta">${l.terceiro ? `<strong style="color:var(--warn)">para ${esc(l.terceiro)}</strong> · ` : ""}${cat ? esc(cat.nome) : l.tipo}${l.pessoa && l.pessoa !== D.pessoas[0] ? " · " + esc(l.pessoa) : ""}${l.data ? " · compra " + l.data.split("-").reverse().join("/") : ""}${conta(l.contaId)?.porCompra && l.data ? " · vence dia " + diaVenc(l, conta(l.contaId)) : ""}${l.obs ? " · " + esc(l.obs) : ""}</div></div>
           <div class="dir"><div class="val ${l.tipo === "receita" ? "pos" : ""}">${l.tipo === "receita" ? "+" : ""}${R$(l.valor)}</div>
@@ -1158,13 +1269,13 @@ function renderInvestimentos() {
   const patrimonio = soma(D.investimentos, (i) => Number(i.saldo || 0));
   const t = totaisMes(mesAtual), meses = t.td ? patrimonio / t.td : 0;
   return `
-  <div class="hero" style="background:radial-gradient(120% 160% at 100% 0%, #34c26b 0%, #0f8a3c 48%, #0a5a28 100%)">
+  <div class="hero hero-invest">
     <div class="rot">Patrimônio investido</div><div class="big">${R$(patrimonio)}</div><div class="sub">${D.investimentos.length} ativo(s) · reserva cobre ${meses.toFixed(1)} meses de despesas</div>
     <div class="mini"><div><span>Aportes ${mesCurto(mesAtual)}</span><b>${R$(totalAportes)}</b></div><div><span>Taxa de poupança</span><b>${pct(totalAportes, t.tr)}</b></div><div><span>Despesas/mês</span><b>${R$(t.td)}</b></div></div>
   </div>
   <div class="card">
     <h2>Onde o dinheiro está <span class="acoes"><button class="btn mini primario" data-acao="novoInv">${I.mais} ativo</button></span></h2>
-    ${D.investimentos.length ? `<div class="lista">${D.investimentos.map((i) => `<div class="item clicavel" data-acao="editarInv" data-id="${i.id}"><div class="avatar" style="background:var(--invest)">${esc(iniciais(i.nome))}</div><div class="txt"><div class="tit">${esc(i.nome)}</div><div class="meta">${[i.instituicao, i.tipo, i.objetivo, i.pessoa].filter(Boolean).map(esc).join(" · ")}</div></div><div class="dir"><div class="val">${R$(i.saldo)}</div><div class="pequeno">${esc(i.atualizadoEm || "")}</div></div></div>`).join("")}</div>` : `<div class="vazio">Cadastre onde você guarda dinheiro (reserva, CDB, Tesouro, previdência dos filhos…). Os aportes mensais entram como lançamento do tipo "aporte".</div>`}
+    ${D.investimentos.length ? `<div class="lista">${D.investimentos.map((i) => `<div class="item clicavel" data-acao="editarInv" data-id="${i.id}"><div class="avatar" style="--c:var(--invest)">${esc(iniciais(i.nome))}</div><div class="txt"><div class="tit">${esc(i.nome)}</div><div class="meta">${[i.instituicao, i.tipo, i.objetivo, i.pessoa].filter(Boolean).map(esc).join(" · ")}</div></div><div class="dir"><div class="val">${R$(i.saldo)}</div><div class="pequeno">${esc(i.atualizadoEm || "")}</div></div></div>`).join("")}</div>` : `<div class="vazio">Cadastre onde você guarda dinheiro (reserva, CDB, Tesouro, previdência dos filhos…). Os aportes mensais entram como lançamento do tipo "aporte".</div>`}
   </div>
   <div class="card">
     <h2>Aportes <span class="acoes"><button class="btn mini" data-acao="novo" data-tipo="investimento">${I.mais} aporte</button></span></h2>
@@ -1181,7 +1292,7 @@ function renderAgente() {
   const areas = [["inadimplencia", "Inadimplência", "Faturas vencidas ou vencendo, pagamento parcial, limite do cartão."], ["orcamento", "Orçamento", "Mês negativo, parcelas comprometendo a receita, orçamento estourado, projeção dos próximos meses."], ["investimento", "Investimentos", "Reserva de emergência, aportes do mês, saldos desatualizados."]];
   const n = (k) => ALERTAS.alertas.filter((a) => a.nivel === k).length;
   return `
-  <div class="hero" style="background:radial-gradient(120% 160% at 100% 0%, #6b7a90 0%, #334155 48%, #1e293b 100%)">
+  <div class="hero hero-neutro">
     <div class="rot">Agente de alertas · ${mesLongo(ALERTAS.mes)}</div>
     <div class="big">${ALERTAS.alertas.length ? `${n("critico")} crítico(s) · ${n("aviso")} aviso(s)` : "Tudo em dia"}</div>
     <div class="sub">analisado em ${new Date(ALERTAS.geradoEm).toLocaleString("pt-BR")} · <a href="#" data-acao="rodarAgente" style="color:#fff">analisar de novo</a></div>
@@ -1241,7 +1352,7 @@ function renderConfig() {
   </div>
   <div class="card">
     <h2>Pessoas <small>centro de custo: separe gastos por filho</small> <span class="acoes"><button class="btn mini" data-acao="addPessoa">${I.mais} pessoa</button></span></h2>
-    <div class="lista">${D.pessoas.map((p) => `<div class="item"><div class="avatar" style="background:var(--accent)">${esc(iniciais(p))}</div><div class="txt"><div class="tit">${esc(p)}</div></div><button class="btn mini perigo" data-acao="delPessoa" data-nome="${esc(p)}">remover</button></div>`).join("")}</div>
+    <div class="lista">${D.pessoas.map((p) => `<div class="item"><div class="avatar" style="--c:var(--accent)">${esc(iniciais(p))}</div><div class="txt"><div class="tit">${esc(p)}</div></div><button class="btn mini perigo" data-acao="delPessoa" data-nome="${esc(p)}">remover</button></div>`).join("")}</div>
   </div>`;
 }
 
@@ -1674,11 +1785,12 @@ function somaMesData(iso, n) { const [a, m, d] = iso.split("-").map(Number); con
 function bancoDisponivel() { return !window.FIN_ARTIFACT; }
 function lerBanco() { try { const c = JSON.parse(lsGet(LS_BANCO) || "null"); if (c && c.clientId) { c.itens ||= []; c.mapa ||= {}; return c; } } catch (e) {} return null; }
 function gravarBanco(c) { lsSet(LS_BANCO, JSON.stringify(c)); }
+const RE_ITEM_ID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[A-Za-z0-9_-]{20,}/;
 function lerItensBanco(txt) {
   const out = [];
   for (const linha of String(txt || "").split(/\r?\n/)) {
-    const m = linha.match(RE_UUID); if (!m) continue;
-    const id = m[0].toLowerCase(), nome = linha.replace(m[0], " ").replace(/[=:;,|]+/g, " ").replace(/\s+/g, " ").trim();
+    const m = linha.match(RE_UUID) || linha.match(RE_ITEM_ID); if (!m) continue;
+    const id = RE_UUID.test(m[0]) ? m[0].toLowerCase() : m[0], nome = linha.replace(m[0], " ").replace(/[=:;,|]+/g, " ").replace(/\s+/g, " ").trim();
     if (!out.some((x) => x.id === id)) out.push({ id, nome: nome || "Banco " + (out.length + 1) });
   }
   return out;
@@ -1694,9 +1806,9 @@ function dataBanco(iso) {
 }
 function erroPluggy(status, j) {
   const cod = (j && j.codeDescription) || "";
-  if (cod === "CLIENT_KEYS_UNAUTHORIZED" || status === 401) return "Client ID ou Client Secret não conferem. Copie de novo no painel da Pluggy.";
-  if (cod === "CLIENT_DISABLED") return "A aplicação está desativada no painel da Pluggy.";
-  if (cod === "CLIENT_IP_NOT_ALLOWED") return "A aplicação tem uma lista de IPs permitidos no painel da Pluggy. Tire essa restrição.";
+  if (cod === "CLIENT_KEYS_UNAUTHORIZED" || status === 401) return "Client ID ou Client Secret não conferem. No Passport da Pluggy (Acesso via API), gere um novo secret e cole os dois de novo.";
+  if (cod === "CLIENT_DISABLED") return "O acesso via API está desligado no Passport da Pluggy. Ligue de novo em Acesso via API.";
+  if (cod === "CLIENT_IP_NOT_ALLOWED") return "O acesso tem uma lista de IPs permitidos na Pluggy. Tire essa restrição.";
   if (cod === "ENDPOINT_DEPRECATED" || status === 410) return "A Pluggy desligou este endereço. Atualize o app.";
   if (status === 403) return "A Pluggy recusou a chave de acesso. Tente de novo.";
   if (status === 404) return "Não encontrado na Pluggy. Confira o Item ID.";
@@ -1776,7 +1888,7 @@ function cardBancoHtml() {
     <h2>Banco <small>Meu Pluggy · Open Finance</small></h2>
     ${cfg ? `<div class="lista"><div class="item"><div class="txt"><div class="tit" style="white-space:normal">${cfg.itens.length} conexão(ões): ${esc(cfg.itens.map((i) => i.nome).join(", "))}</div><div class="meta" style="white-space:normal">${cfg.ultima ? "última importação em " + new Date(cfg.ultima).toLocaleString("pt-BR") : "ainda não importou nada"}</div></div><button class="btn mini" data-acao="configBanco">chaves</button></div></div>
       <div style="margin-top:10px"><button class="btn primario" data-acao="buscarBanco">Buscar do banco</button></div>`
-    : `<p class="pequeno" style="margin:0 0 10px">Traga os lançamentos da conta e do cartão direto do banco, sem baixar arquivo. É gratuito para uso pessoal pelo Meu Pluggy (até 5 conexões, só leitura).</p><button class="btn primario" data-acao="configBanco">Ligar ao banco</button>`}
+    : `<p class="pequeno" style="margin:0 0 10px">Traga os lançamentos da conta e do cartão direto do banco, sem baixar arquivo. É gratuito para uso pessoal pelo Meu Pluggy (só leitura). As chaves saem do Passport da Pluggy, em Acesso via API.</p><button class="btn primario" data-acao="configBanco">Ligar ao banco</button>`}
     <p class="pequeno" style="margin-top:10px">Os dados vêm pelos servidores da Pluggy, empresa autorizada no Open Finance. As chaves ficam só neste aparelho e não entram na "Copiar cópia". A Pluggy atualiza uma vez por dia e a autorização vale 1 ano.</p>
   </div>`;
 }
@@ -1784,28 +1896,54 @@ function formBanco() {
   if (!bancoDisponivel()) return avisar("Nesta página do claude.ai a ligação com o banco não funciona. Use o app instalado.");
   const cfg = lerBanco() || { clientId: "", clientSecret: "", itens: [], mapa: {}, ultima: null };
   const form = abrir(`<h3>Ligar ao banco (Meu Pluggy)</h3>
-    <details ${cfg.clientId ? "" : "open"} style="margin-bottom:12px"><summary class="pequeno" style="cursor:pointer">Onde acho estas três informações</summary>
+    <details ${cfg.clientId ? "" : "open"} style="margin-bottom:12px"><summary class="pequeno" style="cursor:pointer">Onde acho estas três informações (caminho novo da Pluggy)</summary>
       <ol class="passos pequeno" style="margin-top:6px">
-        <li>Em <b>meu.pluggy.ai</b>, conecte seus bancos (você aprova no app de cada banco).</li>
-        <li>Entre em <b>dashboard.pluggy.ai</b> com a mesma conta e abra <b>Applications</b>. Abra a sua aplicação (ou crie uma).</li>
-        <li>Na aplicação, copie o <b>Client ID</b> e o <b>Client Secret</b>. O Secret aparece uma vez só; se perdeu, gere outro.</li>
-        <li>Abra <b>Demo</b> → <b>Connect Account</b> → escolha <b>MeuPluggy</b> (não o banco) e entre com a conta do Meu Pluggy.</li>
-        <li>Em <b>Connected Items</b>, copie o <b>Item ID</b> de cada banco.</li>
+        <li>Abra <a href="https://passport.pluggy.ai/api-guide" target="_blank" rel="noopener">passport.pluggy.ai</a> e entre com a conta do Meu Pluggy. Seus bancos já conectados ficam na <b>Carteira</b>; se o Nubank não estiver lá, conecte primeiro.</li>
+        <li>Abra <b>Acesso via API</b>, crie ou escolha um time pessoal, marque os bancos e toque em <b>Criar acesso</b>. Não precisa mais do dashboard nem do "Demo → Connect Account".</li>
+        <li>Copie o <b>Client ID</b> e o <b>Client Secret</b>. O secret aparece uma vez só; se perdeu, gere um novo ali mesmo.</li>
+        <li>Em <b>Conexões na API</b>, espere aparecer <b>Disponível na API</b> e copie o <b>itemId</b> que fica logo abaixo de cada banco.</li>
+        <li>Dica: pode copiar tudo de uma vez e colar na caixa "Colar tudo" abaixo; o app separa sozinho.</li>
       </ol></details>
+    <div class="campo"><label>Colar tudo (opcional)</label><textarea id="bancoColar" rows="2" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cole aqui o texto copiado do Passport: Client ID, Client Secret e itemId"></textarea></div>
+
     <div class="campo"><label>Client ID</label><input name="clientId" id="bancoClientId" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(cfg.clientId)}"></div>
     <div class="campo"><label>Client Secret</label><input name="clientSecret" id="bancoClientSecret" type="password" required autocomplete="off" value="${esc(cfg.clientSecret)}"></div>
-    <div class="campo"><label>Item ID de cada banco, um por linha (pode pôr o nome antes: Nubank = …)</label><textarea name="itens" id="bancoItens" rows="3" required autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Nubank = 00000000-0000-0000-0000-000000000000">${esc(cfg.itens.map((i) => `${i.nome} = ${i.id}`).join("\n"))}</textarea></div>
+    <div class="campo"><label>itemId de cada banco, um por linha (pode pôr o nome antes: Nubank = …)</label><textarea name="itens" id="bancoItens" rows="3" required autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Nubank = 00000000-0000-0000-0000-000000000000">${esc(cfg.itens.map((i) => `${i.nome} = ${i.id}`).join("\n"))}</textarea></div>
     <div id="bancoTeste"></div>
     <p class="pequeno">As chaves ficam guardadas só neste aparelho. Elas dão acesso de leitura ao seu extrato, então não mande para ninguém.</p>
     <div class="rodape-form">${cfg.clientId ? `<button type="button" class="btn perigo esq" id="bancoApagar">Apagar chaves</button>` : ""}<button class="btn" value="cancelar" formnovalidate>Fechar</button><button class="btn primario" type="submit" id="bancoSalvar">Testar e salvar</button></div>`,
     (f) => { testarSalvarBanco(f, cfg); return false; });
+  $("#bancoColar", form)?.addEventListener("input", (e) => separarColarBanco(e.target.value, form));
   $("#bancoApagar", form)?.addEventListener("click", async () => { if (await confirmar("Apagar as chaves do banco deste aparelho?")) { lsDel(LS_BANCO); PLUGGY_KEY = null; BANCO = null; $("#dlg").close(); render(); avisar("Chaves apagadas deste aparelho."); } });
+}
+// "Colar tudo": separa Client ID, Client Secret e itemId do texto copiado do Passport da Pluggy
+function separarColarBanco(txt, form) {
+  const t = String(txt || ""); if (!t.trim()) return;
+  const pega = (re) => { const m = t.match(re); return m ? m[1].trim() : ""; };
+  const tok = "([A-Za-z0-9_.\\-]{8,})";
+  const cid = pega(new RegExp("client[\\s_-]*id\\W{0,6}" + tok, "i"));
+  const sec = pega(new RegExp("client[\\s_-]*secret\\W{0,6}" + tok, "i"));
+  if (cid) form.clientId.value = cid;
+  if (sec) form.clientSecret.value = sec;
+  const resto = t.split(/\r?\n/).filter((l) => !/client[\s_-]*(id|secret)/i.test(l));
+  const nomes = ["nubank", "itau", "itaú", "bradesco", "santander", "caixa", "inter", "c6", "bb", "banco do brasil", "picpay", "mercado pago", "sicredi", "sicoob", "neon", "next", "pan", "original", "xp", "btg"];
+  const itens = []; let ultimoNome = "";
+  for (const l of resto) {
+    const ll = l.trim(); if (!ll) continue;
+    const m = ll.match(RE_UUID) || ll.match(RE_ITEM_ID);
+    if (m && m[0] !== cid && m[0] !== sec) {
+      let nome = ll.replace(m[0], " ").replace(/item\s*id|itemid|[=:;,|]+/gi, " ").replace(/\s+/g, " ").trim();
+      itens.push(`${nome || ultimoNome || "Banco " + (itens.length + 1)} = ${m[0]}`); ultimoNome = "";
+    } else if (nomes.some((n) => semAcento(ll).toLowerCase().includes(semAcento(n)))) ultimoNome = ll.replace(/disponível na api/i, "").trim().slice(0, 30);
+  }
+  if (itens.length) form.itens.value = itens.join("\n");
+  avisar([cid && "Client ID", sec && "Client Secret", itens.length && itens.length + " itemId"].filter(Boolean).join(", ") + (cid || sec || itens.length ? " preenchido(s)." : "Não reconheci nada; cole campo a campo."));
 }
 async function testarSalvarBanco(f, antigo) {
   const out = $("#bancoTeste", f), btn = $("#bancoSalvar", f);
   if (btn.dataset.pronto) { $("#dlg").close(); render(); buscarBanco(); return; }
   const novo = { clientId: f.clientId.value.trim(), clientSecret: f.clientSecret.value.trim(), itens: lerItensBanco(f.itens.value), mapa: antigo.mapa || {}, ultima: antigo.ultima || null };
-  if (!novo.itens.length) { out.innerHTML = alertaHtml("ruim", "!", "Não achei nenhum Item ID. Ele tem este formato: 8-4-4-4-12 letras e números, separados por traço."); return; }
+  if (!novo.itens.length) { out.innerHTML = alertaHtml("ruim", "!", "Não achei nenhum itemId. Copie em Acesso via API → Conexões na API (fica logo abaixo do nome do banco)."); return; }
   btn.disabled = true; btn.textContent = "Testando…"; out.innerHTML = "";
   try {
     await pluggyAuth(novo, true);
@@ -1839,12 +1977,12 @@ async function executarBuscaBanco(cfg, desde, form) {
       prog(`Consultando ${it.nome}…`);
       let item = null;
       try { item = await pluggyGet(cfg, "/items/" + it.id); }
-      catch (e) { if (e.status === 404) { res.avisos.push(`${it.nome}: Item ID não encontrado. Se você reconectou o banco, o Item ID mudou. Copie o novo no painel da Pluggy e atualize em "chaves".`); continue; } throw e; }
+      catch (e) { if (e.status === 404) { res.avisos.push(`${it.nome}: Item ID não encontrado. Se você reconectou o banco, o Item ID mudou. Copie o novo no Passport da Pluggy (Acesso via API → Conexões na API) e atualize em "chaves".`); continue; } throw e; }
       if (item) {
         const cod = item.error && item.error.code;
-        if (item.status === "LOGIN_ERROR" || cod) res.avisos.push(`${it.nome}: a conexão está com erro${cod === "USER_AUTHORIZATION_EXPIRED" ? " (autorização vencida)" : ""}. Reconecte o banco em meu.pluggy.ai e refaça o "Connect Account" no painel da Pluggy.`);
+        if (item.status === "LOGIN_ERROR" || cod) res.avisos.push(`${it.nome}: a conexão está com erro${cod === "USER_AUTHORIZATION_EXPIRED" ? " (autorização vencida)" : ""}. Reconecte o banco na Carteira do Passport da Pluggy e confira se ele continua marcado em Acesso via API.`);
         else if (item.status === "OUTDATED") res.avisos.push(`${it.nome}: a última atualização falhou, então os dados podem estar atrasados.`);
-        if (item.consentExpiresAt) { const dias = Math.round((new Date(item.consentExpiresAt) - Date.now()) / 864e5); if (dias <= 30) res.avisos.push(`${it.nome}: a autorização ${dias < 0 ? "venceu" : "vence em " + dias + " dia(s)"}. Renove no painel da Pluggy (Demo → Connect Account → MeuPluggy).`); }
+        if (item.consentExpiresAt) { const dias = Math.round((new Date(item.consentExpiresAt) - Date.now()) / 864e5); if (dias <= 30) res.avisos.push(`${it.nome}: a autorização ${dias < 0 ? "venceu" : "vence em " + dias + " dia(s)"}. Renove no Passport da Pluggy (Carteira → reconectar o banco).`); }
       }
       const contas = ((await pluggyGet(cfg, "/accounts?itemId=" + it.id)) || {}).results || [];
       if (!contas.length) res.avisos.push(`${it.nome}: nenhuma conta veio do banco ainda.`);
@@ -1864,7 +2002,7 @@ function abrirEscolhaBanco() {
   const linhas = BANCO.contas.map((c, i) => {
     const cartao = c.acc.type === "CREDIT", cd = c.acc.creditData || {}, novos = c.feito ? 0 : novosNoBanco(c, destinoBanco(cfg, c));
     return `<div class="item">
-      <div class="avatar" style="background:${cartao ? "var(--despesa)" : "var(--receita)"}">${cartao ? "C" : "$"}</div>
+      <div class="avatar" style="--c:${cartao ? "var(--despesa)" : "var(--receita)"}">${cartao ? "C" : "$"}</div>
       <div class="txt"><div class="tit" style="white-space:normal">${esc(c.item.nome)} · ${esc(rotuloContaBanco(c.acc))}</div>
         <div class="meta" style="white-space:normal">${c.linhas.length} movimento(s) · ${c.feito ? "conferido" : novos + " novo(s)"}${cartao ? ` · fatura aberta ${R$(c.acc.balance)}${cd.creditLimit ? " · limite " + R$(cd.creditLimit) : ""}${cd.balanceDueDate ? " · vence " + dataBR(cd.balanceDueDate) : ""}` : ` · saldo ${R$(c.acc.balance)}`}</div></div>
       ${c.linhas.length ? `<button type="button" class="btn mini ${c.feito || !novos ? "" : "primario"}" data-banco="${i}">${c.feito ? "ver de novo" : "conferir"}</button>` : ""}</div>`;
@@ -2124,7 +2262,7 @@ function htmlRelatorio(mes) {
   const dre = (rot, a, b, cls = "", bomSubir = false) => `<tr class="${cls}"><td>${rot}</td><td class="num">${R$(a)}</td><td class="num">${R$(b)}</td><td class="num">${varTxt(a, b, bomSubir)}</td></tr>`;
   const agora = new Date();
   return `<div class="rel">
-    <div class="rel-cab"><div><div class="rel-tit">Relatório do mês · ${mesLongo(mes)}</div><div class="rel-sub">gerado em ${agora.toLocaleDateString("pt-BR")} às ${String(agora.getHours()).padStart(2, "0")}:${String(agora.getMinutes()).padStart(2, "0")} · ${itens.length} despesa(s) no mês</div></div><div class="rel-marca"><span class="logo">$</span>Finanças Angelo</div></div>
+    <div class="rel-cab"><div><div class="rel-tit">Relatório do mês · ${mesLongo(mes)}</div><div class="rel-sub">gerado em ${agora.toLocaleDateString("pt-BR")} às ${String(agora.getHours()).padStart(2, "0")}:${String(agora.getMinutes()).padStart(2, "0")} · ${itens.length} despesa(s) no mês</div></div><div class="rel-marca"><span class="logo"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V14M10 20V10M15 20V6M20 20V3"/></svg></span>Finanças Angelo</div></div>
     <div class="rel-kpis">
       <div class="tile"><div class="rotulo">Total a pagar</div><div class="valor">${R$(total)}</div><div class="sub">${itens.length} item(ns)</div></div>
       <div class="tile"><div class="rotulo">Já pago</div><div class="valor pos">${R$(pago)}</div><div class="sub">${pct(pago, total)} do total</div></div>

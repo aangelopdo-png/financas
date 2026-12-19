@@ -4,8 +4,8 @@
   "description": "Controle financeiro pessoal: cartões, parcelas, filhos, investimentos.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f4f1",
-  "theme_color": "#1b5fb4",
+  "background_color": "#f3f5f8",
+  "theme_color": "#0f2d52",
   "lang": "pt-BR",
   "icons": [
     {
